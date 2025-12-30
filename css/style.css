@@ -1,0 +1,418 @@
+/* ===========================================
+   Academic Essay Showcase - Style System
+   Minimalist Academic Design
+   =========================================== */
+
+/* CSS Variables */
+:root {
+    --color-primary: #1a2a3a;
+    --color-secondary: #2c3e50;
+    --color-accent: #34495e;
+    --color-text: #2c3e50;
+    --color-text-light: #5a6a7a;
+    --color-background: #ffffff;
+    --color-background-alt: #f8f9fa;
+    --color-border: #e0e4e8;
+    --color-link: #1a4a6e;
+    --color-link-hover: #0d2840;
+    
+    --font-serif: 'Crimson Text', 'Georgia', 'Times New Roman', serif;
+    --font-sans: 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+    
+    --max-width: 800px;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-xxl: 4rem;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-serif);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+h1 {
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.6rem;
+    margin-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin-top: var(--spacing-lg);
+    color: var(--color-secondary);
+}
+
+p {
+    margin-bottom: var(--spacing-md);
+    text-align: justify;
+    hyphens: auto;
+}
+
+blockquote {
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-left: 3px solid var(--color-accent);
+    background-color: var(--color-background-alt);
+    font-style: italic;
+    color: var(--color-text-light);
+}
+
+a {
+    color: var(--color-link);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-link-hover);
+    border-bottom-color: var(--color-link-hover);
+}
+
+/* Layout */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* Header */
+.site-header {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    padding: var(--spacing-md) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.site-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-background);
+    letter-spacing: 0.02em;
+}
+
+.site-title a {
+    color: inherit;
+    border: none;
+}
+
+/* Navigation */
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+}
+
+.main-nav a {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: var(--spacing-xs) 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* Hero Section */
+.hero {
+    background-color: var(--color-background-alt);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-xxl) 0;
+    text-align: center;
+}
+
+.hero h1 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.hero .subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.hero .meta {
+    margin-top: var(--spacing-lg);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+/* Main Content */
+.main-content {
+    padding: var(--spacing-xxl) 0;
+}
+
+/* Essay Sections */
+.essay-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.essay-section:last-child {
+    margin-bottom: 0;
+}
+
+/* About Page */
+.about-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.about-section h2 {
+    margin-top: 0;
+}
+
+.key-points {
+    list-style: none;
+    padding: 0;
+}
+
+.key-points li {
+    position: relative;
+    padding-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.key-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+}
+
+/* References Page */
+.references-list {
+    list-style: none;
+    padding: 0;
+}
+
+.references-list li {
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.references-list li:last-child {
+    border-bottom: none;
+}
+
+.references-list .author {
+    font-weight: 600;
+}
+
+.references-list .title {
+    font-style: italic;
+}
+
+.references-list a {
+    word-break: break-all;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--color-primary);
+    color: rgba(255, 255, 255, 0.7);
+    padding: var(--spacing-xl) 0;
+    margin-top: var(--spacing-xxl);
+}
+
+.site-footer .container {
+    text-align: center;
+}
+
+.footer-text {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.footer-text p {
+    margin-bottom: var(--spacing-xs);
+    text-align: center;
+}
+
+.footer-nav {
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: var(--spacing-lg);
+}
+
+.footer-nav a {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.footer-nav a:hover {
+    color: #ffffff;
+    border-bottom-color: transparent;
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: var(--spacing-xl) 0;
+    border: none;
+}
+
+/* Citation Style */
+.citation {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+    
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    .site-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .main-nav ul {
+        gap: var(--spacing-md);
+    }
+    
+    .main-nav a {
+        font-size: 0.8rem;
+    }
+    
+    .hero {
+        padding: var(--spacing-xl) 0;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.4rem;
+    }
+    
+    p {
+        text-align: left;
+        hyphens: none;
+    }
+    
+    .footer-nav ul {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .site-header,
+    .site-footer,
+    .main-nav {
+        display: none;
+    }
+    
+    .main-content {
+        padding: 0;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.6;
+    }
+    
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+    
+    .hero {
+        background: none;
+        border: none;
+        padding: var(--spacing-lg) 0;
+    }
+}
